@@ -10,6 +10,11 @@
     </changeSet>
 
     <changeSet id="2024-10-06--dictionary-table" author="nik.alpatov@mail.ru">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="dictionary" schemaName="dictionary"/>
+            </not>
+        </preConditions>
         <createTable schemaName="dictionary" tableName="DICTIONARY" remarks="Справочники">
             <column name="ID" type="uuid" remarks="Уникальный идентификатор" defaultValue="gen_random_uuid()">
                 <constraints primaryKey="true" primaryKeyName="PK_DICTIONARY_ID"/>

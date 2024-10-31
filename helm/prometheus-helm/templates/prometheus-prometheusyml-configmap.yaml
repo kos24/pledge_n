@@ -9,39 +9,39 @@ data:
       - job_name: "discovery"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ discovery-helm:8080 ]
+          - targets: [ discovery-service:8761 ]
       - job_name: "gateway"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ gateway-helm:8080 ]
+          - targets: [ gateway-service:8080 ]
       - job_name: "client"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ client-helm:8080 ]
+          - targets: [ client-service:8080 ]
       - job_name: "contract"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ contract-helm:8080 ]
+          - targets: [ contract-service:8080 ]
       - job_name: "dictionary"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ dictionary-helm:8080 ]
+          - targets: [ dictionary-service-grpc:8080 ]
       - job_name: "pledge"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ pledge-helm:8080 ]
+          - targets: [ pledge-service:8080 ]
       - job_name: "root"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ root-helm:8080 ]
+          - targets: [ root-service:8080 ]
       - job_name: "pledgemonitoring"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ pledgemonitoring-helm:8080 ]
+          - targets: [ pledgemonitoring-service:8080 ]
       - job_name: "task"
         metrics_path: /actuator/prometheus
         static_configs:
-          - targets: [ task-helm:8080 ]
+          - targets: [ task-service:8080 ]
 kind: ConfigMap
 metadata:
   name: prometheus-prometheusyml-configmap

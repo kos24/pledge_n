@@ -4,7 +4,12 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
     <changeSet id="2024-10-07--examination-table" author="nik.alpatov@mail.ru">
-        <createTable tableName="EXAMINATION" remarks="Таблица проверок">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="EXAMINATION" schemaName="pledge_monitoring"/>
+            </not>
+        </preConditions>
+        <createTable schemaName="pledge_monitoring" tableName="EXAMINATION" remarks="Таблица проверок">
             <column name="ID" type="uuid" remarks="Уникальный идентификатор проверки" defaultValue="gen_random_uuid()">
                 <constraints primaryKey="true" primaryKeyName="PK_EXAMINATION_ID"/>
             </column>

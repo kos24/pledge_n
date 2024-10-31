@@ -6,12 +6,18 @@ metadata:
     app: {{ .Chart.Name }}
     spring-boot: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - name: {{ .Values.ports.name }}
       port: {{ .Values.ports.containerPort }}
       targetPort: {{ .Values.ports.targetPort }}
       protocol: {{ .Values.ports.protocol }}
       appProtocol: {{ .Values.ports.appProtocol }}
+    - name: "rest"
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+      appProtocol: http
+
   selector:
     app: {{ .Chart.Name }}

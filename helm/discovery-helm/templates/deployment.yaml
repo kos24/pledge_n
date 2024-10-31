@@ -22,31 +22,20 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
-            - name: ENVIRONMENT_CONFIG
-              value: |-
-{{ .Files.Get "config/application.yml"  | indent 14 }}
-            - name: SERVER_PORT
-              value: "8080"
+            - name: SPRING_CLOUD_KUBERNETES_CONFIG_NAME
+              value: {{ .Chart.Name }}-configmap
+            - name: MANAGEMENT_SERVER_PORT
+              value: {{ quote .Values.ports.containerPort }}
             - name: LOKI
               value: http://loki-svc:3100
-            - name: SPRINGDOC_ENABLE_KOTLIN
-              value: "false"
-            - name: SPRING_CLOUD_BOOTSTRAP_ENABLED
-              value: "true"
-            - name: SPRING_CLOUD_KUBERNETES_SECRETS_ENABLEAPI
-              value: "true"
-{{/*            - name: SPRING_CLOUD_KUBERNETES_DISCOVERY_ALL_NAMESPACES*/}}
-{{/*              value: true*/}}
-{{/*            - name: SPRING_CLOUD_KUBERNETES_DISCOVERY_SERVICE_LABELS*/}}
-{{/*              value: true*/}}
           ports:
             - name: {{ .Values.ports.name }}
               containerPort: {{ .Values.ports.containerPort }}
               protocol: {{ .Values.ports.protocol }}
           resources:
             requests:
-              cpu: 100m
-              memory: "100Mi"
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
             limits:
               cpu: {{ .Values.resources.limits.cpu }}
               memory: {{ .Values.resources.limits.memory }}

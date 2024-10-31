@@ -24,11 +24,12 @@ eureka:
   instance:
     status-page-url-path: /actuator/info
     health-check-url-path: /actuator/health
+    preferIpAddress: true
   client:
-    register-with-eureka: true
-    fetch-registry: true
+    register-with-eureka: false
+    fetch-registry: false
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://discovery-service:8761/eureka
 
 grpc:
   client:
@@ -36,8 +37,7 @@ grpc:
       enableKeepAlive: true
       keepAliveWithoutCalls: true
       negotiation-type: plaintext
-      address: dns:///dictionary-service-grpc:8080
-#      address: 'discovery:///dictionary-service-grpc'
+      address: dns:///dictionary-service-grpc:9090
 
 
 springdoc:

@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: client-service
+    name: pledge-service
   cloud:
     kubernetes:
       discovery:
@@ -11,22 +11,34 @@ spring:
         service-labels:
           spring-boot: true
   datasource:
-    url: jdbc:postgresql://localhost:5432/db?currentSchema=client
+    url: jdbc:postgresql://localhost:5432/db?currentSchema=pledge
     driver-class-name: org.postgresql.Driver
     username: postgres
     password: password
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml
-    url: jdbc:postgresql://localhost:5432/db?currentSchema=client
+    url: jdbc:postgresql://localhost:5432/db?currentSchema=pledge
     password: password
     user: postgres
 
 eureka:
+  instance:
+    status-page-url-path: /actuator/info
+    health-check-url-path: /actuator/health
+    preferIpAddress: true
   client:
-    registerWithEureka: true
-    fetchRegistry: true
+    register-with-eureka: false
+    fetch-registry: false
     service-url:
-      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+      defaultZone: http://discovery-service:8761/eureka
+
+grpc:
+  client:
+    dictionary-service-grpc:
+      enableKeepAlive: true
+      keepAliveWithoutCalls: true
+      negotiation-type: plaintext
+      address: dns:///dictionary-service-grpc:9090
 
 springdoc:
   api-docs:

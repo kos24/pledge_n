@@ -4,7 +4,12 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
     <changeSet id="2024-10-15--sent_log-table" author="nik.alpatov@mail.ru">
-        <createTable tableName="SENT_LOG" remarks="Журнал отправки запросов">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="SENT_LOG" schemaName="pledge"/>
+            </not>
+        </preConditions>
+        <createTable schemaName="pledge" tableName="SENT_LOG" remarks="Журнал отправки запросов">
             <column name="ID" type="uuid" remarks="Уникальный идентификатор" defaultValue="gen_random_uuid()">
                 <constraints primaryKey="true" primaryKeyName="PK_SENT_LOG_ID"/>
             </column>

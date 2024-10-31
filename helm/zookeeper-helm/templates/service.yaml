@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: zookeeper
+  name: {{ .Chart.Name }}
   labels:
-    app: zookeeper
+    app: {{ .Chart.Name }}
 spec:
   ports:
-    - port: 2181
-      protocol: TCP
+    - port: {{ .Values.ports.containerPort }}
+      protocol: {{ .Values.ports.protocol }}
   selector:
-    app: zookeeper
+    app: {{ .Chart.Name }}

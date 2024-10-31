@@ -19,5 +19,5 @@ spec:
         - name: loki
           image: grafana/loki:3.0.0
           ports:
-            - name: http
-              containerPort: 3100
+            - name: {{ .Values.ports.name }}
+              containerPort: {{ .Values.ports.containerPort }}

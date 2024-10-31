@@ -3,8 +3,19 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
+    <changeSet id="2024-10-06--pledge-schema" author="nik.alpatov@mail.ru">
+        <sql>
+            CREATE SCHEMA IF NOT EXISTS pledge;
+        </sql>
+    </changeSet>
+
     <changeSet id="2024-10-06--pledge-table" author="nik.alpatov@mail.ru">
-        <createTable tableName="PLEDGE" remarks="Залоги">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="pledge" schemaName="pledge"/>
+            </not>
+        </preConditions>
+        <createTable schemaName="pledge" tableName="PLEDGE" remarks="Залоги">
             <column name="ID" type="uuid" remarks="Уникальный идентификатор объекта залога" defaultValue="gen_random_uuid()">
                 <constraints primaryKey="true" primaryKeyName="PK_PLEDGE_ID"/>
             </column>

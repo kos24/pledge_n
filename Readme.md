@@ -88,26 +88,13 @@ Content-Type: application/json
 # grafana
 localhost:3000
 
-
-
-
-
-
-
-
-
-
-
 --------
+## Для запуска в Kubernetes
 
-
-
-
+#### Поднять локальный реджестри  
 docker run -d -p 5001:5000 --restart=always --name registry registry:2
 
-helm install prostgres-helm ./postgres-helm
-
-
+#### Собрать все докер образы и запушить в локальный репозиторий:  
 docker build -t client_image .  
 docker tag client_image:latest localhost:5001/client_image:latest  
 docker push localhost:5001/client_image:latest
@@ -132,46 +119,84 @@ docker build -t pledge_image .
 docker tag pledge_image:latest localhost:5001/pledge_image:latest  
 docker push localhost:5001/pledge_image:latest
 
+docker build -t pledgemonitoring_image .  
+docker tag pledgemonitoring_image:latest localhost:5001/pledgemonitoring_image:latest  
+docker push localhost:5001/pledgemonitoring_image:latest
+
 docker build -t rootapp_image .  
 docker tag rootapp_image:latest localhost:5001/rootapp_image:latest  
 docker push localhost:5001/rootapp_image:latest
 
-helm % kubectl apply -f rolebinding.yaml
+docker build -t task_image .  
+docker tag task_image:latest localhost:5001/task_image:latest  
+docker push localhost:5001/task_image:latest
 
 
-helm install discovery-helm ./discovery-helm  
-helm install gateway-helm ./gateway-helm  
+#### Применить роль 
+kubectl apply -f rolebinding.yaml
+
+#### Поднять все helm chart's
+helm install postgres-helm ./postgres-helm
 helm install loki-helm ./loki-helm  
-helm install client-helm ./client-helm  
-helm install contract-helm ./contract-helm  
-helm install grafana-helm ./grafana-helm  
 helm install prometheus-helm ./prometheus-helm  
-helm install dictionary-helm ./dictionary-helm
-helm install pledge-helm ./pledge-helm  
-helm install root-helm ./root-helm
+helm install grafana-helm ./grafana-helm  
 helm install zookeeper-helm ./zookeeper-helm  
 helm install kafka-helm ./kafka-helm
+helm install discovery-helm ./discovery-helm  
+helm install gateway-helm ./gateway-helm  
+helm install client-helm ./client-helm  
+helm install contract-helm ./contract-helm  
+helm install dictionary-helm ./dictionary-helm
+helm install pledge-helm ./pledge-helm  
+helm install pledgemonitoring-helm ./pledgemonitoring-helm
+helm install task-helm ./task-helm
+helm install root-helm ./root-helm
 
+#### Посмотреть список подов
+kubectl get pods -A -o wide
 
-helm delete client-helm
-helm delete gateway-helm
-helm delete discovery-helm
-helm delete contract-helm
+#### Пример пробрасывания портов
+kubectl port-forward gateway-service-7b89c4858c-plnpp 8080:8080  
+
+[//]: # (kubectl port-forward grafana-5dc6cd9795-95mvf 3000:3000 --namespace=default  )
+[//]: # (kubectl port-forward prometheus-56c5bfb457-cwg24 9090:9090  )
+[//]: # (kubectl port-forward discovery-service-6649c79d44-fs4gg 8080:8080  )
+[//]: # (kubectl port-forward postgres-db-7fb97cc549-8wq8s 5432:5432  )
+
+#### Как посмотреть какой процесс занимает порт и убить этот процесс
+sudo lsof -i :8080
+sudo kill -9 20026
+
+#### Информация о поде
+kubectl describe pod grafana-5dc6cd9795-mfczb
+
+#### Информация о всех сервисах
+kubectl get svc
+
+#### Удалить все helm chart's
+
 helm delete grafana-helm
 helm delete prometheus-helm
-helm delete dictionary-helm
-helm delete pledge-helm
-helm delete root-helm
 helm delete zookeeper-helm
 helm delete kafka-helm
+helm delete postgres-helm
+helm delete loki-helm
+helm delete discovery-helm
+helm delete gateway-helm
+helm delete client-helm
+helm delete contract-helm
+helm delete dictionary-helm
+helm delete pledge-helm
+helm delete pledgemonitoring-helm
+helm delete task-helm
+helm delete root-helm
 
-kubectl get pods -o wide
 
-kubectl port-forward grafana-5d7f65bcf4-nwpsp 3000:3000
-kubectl port-forward prometheus-847544cfbc-h29c9 9090:9090
-kubectl port-forward discovery-service-685ddb6c87-k45hs 8080:8080
+#### Обновление пароля для админа в grafana
+grafana cli admin reset-admin-password qwerty
 
-kubectl delete pods 
+kubectl get pv
+kubectl get pvc
 
-sudo lsof -i :8080
-sudo kill -9 45393
+kubectl delete pv postgres-db-pv
+kubectl delete pvc postgres-db-pvc

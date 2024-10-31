@@ -1,16 +1,12 @@
-replicaCount: 1
-resources:
-  limits:
-    cpu: 1000m
-    memory: 1Gi
+image: confluentinc/cp-zookeeper:7.5.6
 
 ports:
-  name: http
-  containerPort: 8080
+  containerPort: 2181
   protocol: TCP
-  targetPort: 8080
-  appProtocol: http
 
+zookeeper:
+  tick:
+    time: 2000
 service:
   type: ClusterIP
   port: 8080

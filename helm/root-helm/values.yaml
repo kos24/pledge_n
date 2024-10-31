@@ -5,6 +5,9 @@ image:
 
 replicaCount: 1
 resources:
+  requests:
+    cpu: 100m
+    memory: 100Mi
   limits:
     cpu: 1000m
     memory: 1Gi
@@ -16,7 +19,10 @@ ports:
   targetPort: 8080
   appProtocol: http
 
-service:
-  type: ClusterIP
-  port: 8080
-
+db:
+  name: postgres
+  host: postgres-db-svc
+  port: 5432
+  username: postgres
+  password: password
+  schema: root

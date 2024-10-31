@@ -22,25 +22,24 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
-            - name: ENVIRONMENT_CONFIG
-              value: |-
-{{ .Files.Get "config/application.yml"  | indent 14 }}
-            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-              value: http://discovery-service:8080/eureka
+            - name: SPRING_CLOUD_KUBERNETES_CONFIG_NAME
+              value: {{ .Chart.Name }}-configmap
             - name: SERVER_PORT
-              value: "8080"
+              value: {{ quote .Values.ports.containerPort }}
+            - name: MANAGEMENT_SERVER_PORT
+              value: {{ quote .Values.ports.containerPort }}
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://discovery-service:8761/eureka
             - name: LOKI
               value: http://loki-svc:3100
-            - name: SPRINGDOC_ENABLE_KOTLIN
-              value: "false"
           ports:
             - name: {{ .Values.ports.name }}
               containerPort: {{ .Values.ports.containerPort }}
               protocol: {{ .Values.ports.protocol }}
           resources:
             requests:
-              cpu: 100m
-              memory: "100Mi"
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
             limits:
               cpu: {{ .Values.resources.limits.cpu }}
               memory: {{ .Values.resources.limits.memory }}

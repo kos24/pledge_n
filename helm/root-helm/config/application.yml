@@ -1,39 +1,20 @@
 server:
   port: 8080
 
-spring:
-  application:
-    name: client-service
-  cloud:
-    kubernetes:
-      discovery:
-        all-namespaces: true
-        service-labels:
-          spring-boot: true
-  datasource:
-    url: jdbc:postgresql://localhost:5432/db?currentSchema=client
-    driver-class-name: org.postgresql.Driver
-    username: postgres
-    password: password
-  liquibase:
-    change-log: classpath:db/changelog/db.changelog-master.xml
-    url: jdbc:postgresql://localhost:5432/db?currentSchema=client
-    password: password
-    user: postgres
-
 eureka:
   client:
     registerWithEureka: true
     fetchRegistry: true
     service-url:
-      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+      defaultZone: http://discovery-service:8761/eureka
 
-springdoc:
-  api-docs:
-    path: /api-docs
-  swagger-ui:
-    path: /api-docs-ui
-  enable-kotlin: false
+grpc:
+  client:
+    dictionary-service-grpc:
+      enableKeepAlive: true
+      keepAliveWithoutCalls: true
+      negotiation-type: plaintext
+      address: dns:///dictionary-service-grpc:9090
 
 management:
   server:

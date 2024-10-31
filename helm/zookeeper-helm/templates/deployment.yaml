@@ -1,25 +1,25 @@
 kind: Deployment
 apiVersion: apps/v1
 metadata:
-  name: zookeeper
+  name: {{ .Chart.Name }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: zookeeper
+      app: {{ .Chart.Name }}
   template:
     metadata:
       labels:
-        app: zookeeper
+        app: {{ .Chart.Name }}
     spec:
       serviceAccountName: spring-cloud-kubernetes
       containers:
-        - name: zookeeper
-          image: confluentinc/cp-zookeeper:7.0.1
+        - name: {{ .Chart.Name }}
+          image: {{ .Values.image }}
           ports:
-            - containerPort: 2181
+            - containerPort: {{ .Values.ports.containerPort }}
           env:
             - name: ZOOKEEPER_CLIENT_PORT
-              value: "2181"
+              value: {{ quote  .Values.ports.containerPort }}
             - name: ZOOKEEPER_TICK_TIME
-              value: "2000"
+              value: {{ quote  .Values.zookeeper.tick.time }}

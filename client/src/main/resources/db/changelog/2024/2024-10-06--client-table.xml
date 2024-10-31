@@ -3,8 +3,19 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
+    <changeSet id="2024-10-06--client-schema" author="nik.alpatov@mail.ru">
+        <sql>
+            CREATE SCHEMA IF NOT EXISTS client;
+        </sql>
+    </changeSet>
+
     <changeSet id="2024-10-06--client-table" author="nik.alpatov@mail.ru">
-        <createTable tableName="CLIENT" remarks="Договоры">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="client" schemaName="client"/>
+            </not>
+        </preConditions>
+        <createTable schemaName="client" tableName="CLIENT" remarks="Договоры">
             <column name="ID" type="uuid" remarks="Уникальный идентификатор клиента" defaultValue="gen_random_uuid()">
                 <constraints primaryKey="true" primaryKeyName="PK_CLIENT_ID"/>
             </column>

@@ -25,6 +25,7 @@ eureka:
   instance:
     status-page-url-path: /actuator/info
     health-check-url-path: /actuator/health
+    preferIpAddress: true
   client:
     register-with-eureka: true
     fetch-registry: true
