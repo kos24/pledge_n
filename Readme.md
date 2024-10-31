@@ -136,20 +136,20 @@ docker push localhost:5001/task_image:latest
 kubectl apply -f rolebinding.yaml
 
 #### Поднять все helm chart's
-helm install postgres-helm ./postgres-helm
+helm install postgres-helm ./postgres-helm  
 helm install loki-helm ./loki-helm  
 helm install prometheus-helm ./prometheus-helm  
 helm install grafana-helm ./grafana-helm  
 helm install zookeeper-helm ./zookeeper-helm  
-helm install kafka-helm ./kafka-helm
+helm install kafka-helm ./kafka-helm  
 helm install discovery-helm ./discovery-helm  
 helm install gateway-helm ./gateway-helm  
 helm install client-helm ./client-helm  
 helm install contract-helm ./contract-helm  
-helm install dictionary-helm ./dictionary-helm
+helm install dictionary-helm ./dictionary-helm  
 helm install pledge-helm ./pledge-helm  
-helm install pledgemonitoring-helm ./pledgemonitoring-helm
-helm install task-helm ./task-helm
+helm install pledgemonitoring-helm ./pledgemonitoring-helm  
+helm install task-helm ./task-helm  
 helm install root-helm ./root-helm
 
 #### Посмотреть список подов
